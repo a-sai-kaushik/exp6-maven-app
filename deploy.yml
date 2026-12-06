@@ -1,0 +1,9 @@
+---
+- name: Deploy Maven Artifact via Jenkins
+  hosts: local
+  become: yes
+  tasks:
+    - name: Copy built JAR artifact to deployment directory
+      copy:
+        src: /var/lib/jenkins/workspace/Experiment8_CD_Job/target/MyMavenApp-1.0-SNAPSHOT.jar
+        dest: /opt/deployed_app/app.jar
